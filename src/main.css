@@ -1572,6 +1572,11 @@ body::before {
     z-index: 5;
     pointer-events: none;
     text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8);
+    background: #291a0f;
+    border-radius: 3px;
+    /* padding: 1px 1px; */
+    min-width: 30px;
+    text-align: center;
 }
 
 .case-value-indicator {
@@ -2170,6 +2175,28 @@ body::before {
 @keyframes goldSweep {
     0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
     100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* Timer Display */
+.timer-display {
+    position: fixed;
+    top: 53px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: black;
+    color: #ffe259;
+    height: 20px;
+    width: 100px;
+    padding: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 24px;
+    z-index: 999;
+    letter-spacing: 1px;
 }
 
 @keyframes textPulse {

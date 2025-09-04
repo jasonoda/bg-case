@@ -237,11 +237,11 @@ export class Suitcase {
     initLights() {
         //console.log('Initializing lights...');
         // Much brighter ambient light for overall illumination
-        const ambientLight = new THREE.AmbientLight(0xffffff, 1.0);
+        const ambientLight = new THREE.AmbientLight(0xffffff, .5);
         this.scene.add(ambientLight);
 
         // Bright directional light for shadows and highlights
-        const directionalLight = new THREE.DirectionalLight(0xffffff, 2.0);
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 1.0);
         directionalLight.position.set(5, 5, 5);
         directionalLight.castShadow = true;
         directionalLight.shadow.mapSize.width = 2048;
@@ -250,7 +250,7 @@ export class Suitcase {
 
         // Bright point light for additional illumination
         const pointLight = new THREE.PointLight(0xffffff, 4.5);
-        pointLight.position.set(0, .5, -1);
+        pointLight.position.set(0, 1, -.5);
         this.scene.add(pointLight);
         
         // Debug box to show point light position
@@ -308,9 +308,9 @@ export class Suitcase {
                     // Center the model perfectly
                     this.suitcaseModel.position.sub(center);
                     
-                    // Scale to size 2
+                    // Scale to size 1.6 (20% smaller than 2.0)
                     const maxDim = Math.max(size.x, size.y, size.z);
-                    const scale = 2.0 / maxDim;
+                    const scale = 1.6 / maxDim;
                     this.suitcaseModel.scale.setScalar(scale);
                     
                     // Ensure it's at the exact center of the scene
@@ -337,51 +337,14 @@ export class Suitcase {
     }
     
     findLidObject() {
-        //console.log('Searching for lid object...');
-        
-        // Look for objects with names that might indicate they're the lid
-        const possibleLidNames = ['lid', 'top', 'cover', 'cap', 'door'];
-        
         this.suitcaseModel.traverse((child) => {
-            if (child.isMesh) {
-                const name = child.name.toLowerCase();
-                //console.log('Found mesh:', name);
-                
-                // Check if this mesh might be the lid
-                if (possibleLidNames.some(lidName => name.includes(lidName))) {
-                    this.lidObject = child;
-                    //console.log('Found lid object:', child.name);
-                    return;
-                }
-                
-                // If no specific name found, try to identify by position (lid is usually on top)
-                if (child.position.y > 0.5) {
-                    this.lidObject = child;
-                    //console.log('Found lid object by position:', child.name, 'at y:', child.position.y);
-                    return;
-                }
-            } else if (child.isGroup || child.isObject3D) {
-                // Check if this container might be the lid
-                const name = child.name.toLowerCase();
-                //console.log('Found container:', name);
-                
-                if (possibleLidNames.some(lidName => name.includes(lidName))) {
-                    this.lidObject = child;
-                    //console.log('Found lid container:', child.name);
-                    return;
-                }
-                
-                // If no specific name found, try to identify by position (lid is usually on top)
-                if (child.position.y > 0.5) {
-                    this.lidObject = child;
-                    //console.log('Found lid container by position:', child.name, 'at y:', child.position.y);
-                    return;
-                }
+            if (child.name === 'lid') {
+                this.lidObject = child;
+                return;
             }
         });
         
         if (this.lidObject) {
-            //console.log('Lid object found and ready for animation');
             // Store original rotation for reset
             this.lidOriginalRotation = this.lidObject.rotation.x;
             // Ensure lid starts closed
@@ -390,7 +353,6 @@ export class Suitcase {
             // Find the pricesign material within the lid container
             this.findPricesignMaterial();
         } else {
-            //console.log('No lid object found, creating a fallback lid');
             this.createFallbackLid();
         }
     }
@@ -661,7 +623,7 @@ export class Suitcase {
             onUpdate: function() {
                 const tempBlocker = document.getElementById('tempBlocker');
                 if (tempBlocker) {
-                    // tempBlocker.style.pointerEvents = 'none';
+                    tempBlocker.style.pointerEvents = 'none';
                 }
             }
         }, 0);

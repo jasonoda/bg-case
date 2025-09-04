@@ -54,9 +54,9 @@ export class Scene {
         this.usedNextToNumbers = new Set(); // Track which numbers have been used as "next to" numbers
         
         // Initialize timer display
-        const upperRightDiv = document.getElementById('upperRightDiv');
-        if (upperRightDiv) {
-            upperRightDiv.textContent = this.formatTime(this.gameTime);
+        const timerDiv = document.getElementById('timerDiv');
+        if (timerDiv) {
+            timerDiv.textContent = this.formatTime(this.gameTime);
         }
 
         if(this.debugClue!==""){
@@ -2442,15 +2442,15 @@ export class Scene {
     }
     
     createTimerDisplay() {
-        // Use the existing upperRightDiv instead of creating a new element
+        // Use the new timerDiv instead of the old upperRightDiv
         this.updateTimerDisplay();
     }
     
     updateTimerDisplay() {
-        const upperRightDiv = document.getElementById('upperRightDiv');
-        if (upperRightDiv && this.gameStarted) {
+        const timerDiv = document.getElementById('timerDiv');
+        if (timerDiv && this.gameStarted) {
             const timeString = this.formatTime(this.gameTime);
-            upperRightDiv.textContent = timeString;
+            timerDiv.textContent = timeString;
             
             // Play ticking sound when less than 15 seconds left
             if (this.gameTime <= 15 && this.gameTime > 0) {
@@ -2778,13 +2778,13 @@ export class Scene {
         const backgroundImage = document.getElementById('backgroundImage');
         if (backgroundImage) {
             // Create a yoyo tween that fades opacity from 1 to 0.8 over 2 seconds
-            gsap.to(backgroundImage, {
-                opacity: 0.6,
-                duration: 2,
-                ease: "power2.inOut",
-                yoyo: true,
-                repeat: -1
-            });
+            // gsap.to(backgroundImage, {
+            //     opacity: 0.6,
+            //     duration: 2,
+            //     ease: "power2.inOut",
+            //     yoyo: true,
+            //     repeat: -1
+            // });
         }
     }
     

@@ -1,11 +1,16 @@
 {
   "index": {
-    "js": "index-bundle-b31dcbf6e5fe01a82d67.js"
+    "js": "index-bundle-6615b9148a07589f0ebc.js"
   },
   "": {
     "glb": [
       "src/models/suitcase.glb",
+      "src/models/suitcaseOld.glb",
       "src/models/untitled.glb"
+    ],
+    "js": [
+      "807-bundle-6615b9148a07589f0ebc.js",
+      "862-bundle-6615b9148a07589f0ebc.js"
     ],
     "mp3": [
       "src/sounds/introMusic.mp3",
@@ -70,8 +75,8 @@
       "src/sounds/click1.mp3"
     ],
     "png": [
-      "src/images/case.png",
       "src/images/back.png",
+      "src/images/case.png",
       "src/images/splashImage.png",
       "src/images/ref/pos-x.png",
       "src/images/ref/pos-z.png",
@@ -169,16 +174,12 @@
       "src/images/cards/1B.svg",
       "src/images/cards/2B.svg"
     ],
-    "html": [
-      "game.html",
-      "index.html"
-    ],
     "ttf": "661aebe2b21204b02d9e.ttf",
+    "html": "game.html",
     "css": [
       "0cdaa9db970f65cedde5.css",
       "edb23d6982e7f80d060d.css"
     ],
-    "js": "src_starScores_json-bundle-b31dcbf6e5fe01a82d67.js",
     "ini": "src/sounds/desktop.ini"
   }
 }

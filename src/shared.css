@@ -22,7 +22,7 @@
 /* SPLASH */
 
 #splashImage {
-    width: 300px;
+    width: 400px;
     height: auto;
     max-width: 80vw;
     /* opacity: 0; */
@@ -35,7 +35,7 @@
         transform: scale(1);
     }
     50% {
-        transform: scale(1.03);
+        transform: scale(1.02);
     }
 }
 
@@ -44,7 +44,7 @@
         filter: brightness(1);
     }
     50% {
-        filter: brightness(1.75);
+        filter: brightness(1.2);
     }
 }
 
